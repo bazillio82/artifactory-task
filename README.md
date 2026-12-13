@@ -77,3 +77,77 @@ Some basic information about the available endpoints is provided by Swagger at: 
 
 The logs are created in the `./logs` subfolder. They can be accessed via the endpoint:
 http://localhost:8080/actuator/logfile
+
+---
+
+## DevOps II - Artifactory Advanced Lab
+
+### Objective
+
+Publish a custom Maven library to GitHub Packages and integrate it into a Spring Boot backend application.
+
+### Environment
+
+- Ubuntu Linux
+- OpenJDK 17
+- Apache Maven 3.9.12
+- Spring Boot
+- GitHub Packages
+- Git and GitHub
+
+### Maven Package
+
+The custom Java library was published to GitHub Packages.
+
+Package coordinates:
+
+```xml
+<dependency>
+    <groupId>org.artifactory</groupId>
+    <artifactId>firstpack</artifactId>
+    <version>1.6</version>
+</dependency>
+
+
+```
+
+
+GitHub Packages repository:
+https://maven.pkg.github.com/bazillio82/maven-artifactory-lab
+
+### Integration
+
+The backend pom.xml includes:
+- GitHub Packages Maven repository.
+- Dependency org.artifactory:firstpack:1.6.
+
+Maven authentication is configured locally.
+Credentials are not committed to Git.
+
+### Verification
+
+Completed successfully:
+- Maven package publication.
+- Three JUnit tests.
+- Backend Maven build.
+- Spring Boot application startup.
+- Health check: UP.
+- Products endpoint: HTTP 200.
+- Product sorting validation: PASS.
+
+### Application Checks
+
+Health:
+    curl -s http://localhost:8080/actuator/health
+
+Products:
+    curl -s 'http://localhost:8080/products?sort=byPrice'
+
+### Security
+
+Local database files, logs, backups and Maven credentials
+are excluded using .gitignore.
+
+### GitHub Repository
+
+https://github.com/bazillio82/artifactory-task
