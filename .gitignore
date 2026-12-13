@@ -32,3 +32,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# DevOps lab runtime files
+backend-lab.log
+productsDB.mv.db
+*.mv.db
+*.trace.db
+
+# Local backups
+*.original
+*.bak
+
+# Maven credentials
+settings.xml
+.m2/
